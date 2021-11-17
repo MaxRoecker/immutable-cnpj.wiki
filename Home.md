@@ -19,8 +19,13 @@ An immutable class to represent CNPJ documents.
 - [Nil](#nil)
 - [weights](#weights)
 
+### Accessors
+
+- [size](#size)
+
 ### Methods
 
+- [[Symbol.iterator]](#[symbol.iterator])
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
@@ -52,36 +57,58 @@ Creates a new immutable instance of CNPJ.
 
 • `Private` `Readonly` **digits**: `number`[]
 
-___
+---
 
 ### hash
 
 • `Private` `Readonly` **hash**: `number`
 
-___
+---
 
 ### Nil
 
-▪ `Static` `Readonly` **Nil**: [CNPJ](#CLASS-CNPJ)
+▪ `Static` `Readonly` **Nil**: [CNPJ](#)
 
 An empty instance of CNPJ.
 
-___
+---
 
 ### weights
 
 ▪ `Static` `Private` `Readonly` **weights**: `number`[]
 
+## Accessors
+
+### size
+
+• `get` **size**(): `number`
+
+The number of digits in the CNPJ.
+
+#### Returns
+
+`number`
+
 ## Methods
+
+### [Symbol.iterator]
+
+▸ **[Symbol.iterator]**(): `Generator`<number, void, void\>
+
+#### Returns
+
+`Generator`<number, void, void\>
+
+---
 
 ### checkValidity
 
 ▸ **checkValidity**(): `boolean`
 
-Check if the CNPJ is valid. A CNPJ is valid if they have 11 digits and the two
-last digits satisfies the [validation algorithm][CNPJ].
+Check if the CNPJ is valid. A CNPJ is valid if they have 11 digits and
+the two last digits satisfies the [validation algorithm][cnpj].
 
-[CNPJ]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
+[cnpj]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
 
 #### Returns
 
@@ -89,7 +116,7 @@ last digits satisfies the [validation algorithm][CNPJ].
 
 `true` if the CNPJ is valid, `false` otherwise.
 
-___
+---
 
 ### equals
 
@@ -109,7 +136,7 @@ ___
 
 Evaluable.equals
 
-___
+---
 
 ### format
 
@@ -123,7 +150,7 @@ Formats the CNPJ in the standard pattern "##.###.###/####-##".
 
 a formatted string.
 
-___
+---
 
 ### hashCode
 
@@ -137,7 +164,7 @@ ___
 
 Evaluable.hashCode
 
-___
+---
 
 ### toArray
 
@@ -151,13 +178,14 @@ Returns the CNPJ digits in an array.
 
 a new array witht the digits.
 
-___
+---
 
 ### toJSON
 
 ▸ **toJSON**(): `string`
 
-Serializes the CNPJ into JSON. Returns a string with all the digits of the CNPJ.
+Serializes the CNPJ into JSON. Returns a string with all the digits of the
+CNPJ.
 
 #### Returns
 
@@ -165,7 +193,7 @@ Serializes the CNPJ into JSON. Returns a string with all the digits of the CNPJ.
 
 an string with the digits.
 
-___
+---
 
 ### toString
 
@@ -177,21 +205,21 @@ ___
 
 a string representation of an object.
 
-___
+---
 
 ### create
 
-▸ `Static` **create**(): [CNPJ](#CLASS-CNPJ)
+▸ `Static` **create**(): [CNPJ](#)
 
 Creates new valid CNPJ instance of random numbers.
 
 #### Returns
 
-[CNPJ](#CLASS-CNPJ)
+[CNPJ](#)
 
 a CNPJ instance.
 
-___
+---
 
 ### digit
 
@@ -211,14 +239,15 @@ Returns the CNPJ check digit from the given digits.
 
 the check digit.
 
-___
+---
 
 ### from
 
-▸ `Static` **from**(`formatted`): [CNPJ](#CLASS-CNPJ)
+▸ `Static` **from**(`formatted`): [CNPJ](#)
 
-Creates a CNPJ instance from an string. The string can be formatted or not. If
-not enough digits are found on the string, an incomplete CNPJ will be returned.
+Creates a CNPJ instance from an string. The string can be formatted or not.
+If not enough digits are found on the string, an incomplete CNPJ will be
+returned.
 
 #### Parameters
 
@@ -228,6 +257,6 @@ not enough digits are found on the string, an incomplete CNPJ will be returned.
 
 #### Returns
 
-[CNPJ](#CLASS-CNPJ)
+[CNPJ](#)
 
 a CNPJ instance.
