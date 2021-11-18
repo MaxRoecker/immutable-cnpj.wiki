@@ -17,7 +17,7 @@ An immutable class to represent CNPJ documents.
 - [digits](#digits)
 - [hash](#hash)
 - [Nil](#nil)
-- [weights](#weights)
+- [seed](#seed)
 
 ### Accessors
 
@@ -29,13 +29,14 @@ An immutable class to represent CNPJ documents.
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
+- [getValidity](#getvalidity)
 - [hashCode](#hashcode)
 - [toArray](#toarray)
 - [toJSON](#tojson)
 - [toString](#tostring)
 - [create](#create)
-- [digit](#digit)
 - [from](#from)
+- [getCheckDigit](#getcheckdigit)
 
 ## Constructors
 
@@ -67,15 +68,17 @@ Creates a new immutable instance of CNPJ.
 
 ### Nil
 
-▪ `Static` `Readonly` **Nil**: [CNPJ](#)
+▪ `Static` `Readonly` **Nil**: [CNPJ](#class-cnpj)
 
 An empty instance of CNPJ.
 
 ---
 
-### weights
+### seed
 
-▪ `Static` `Private` `Readonly` **weights**: `number`[]
+▪ `Static` **seed**: `number`
+
+A seed for the hashing algorithm
 
 ## Accessors
 
@@ -94,6 +97,8 @@ The number of digits in the CNPJ.
 ### [Symbol.iterator]
 
 ▸ **[Symbol.iterator]**(): `Generator`<number, void, void\>
+
+Iterates over the digits of the CNPJ.
 
 #### Returns
 
@@ -149,6 +154,33 @@ Formats the CNPJ in the standard pattern "##.###.###/####-##".
 `string`
 
 a formatted string.
+
+---
+
+### getValidity
+
+▸ **getValidity**(): `Object`
+
+Returns an object that represents the state of validity of the CPF, with
+the following properties:
+
+- `valueMissing`: true if the count of CPF digits is zero;
+- `tooShort`: true if the count of CPF digits between, inclusively, one
+  and thirteen;
+- `typeMismatch`: true if the number of digits is fourteen but the
+  checkdigit algorithm fails.
+
+#### Returns
+
+`Object`
+
+the validity state of the CNPJ.
+
+| Name           | Type      |
+| :------------- | :-------- |
+| `tooShort`     | `boolean` |
+| `typeMismatch` | `boolean` |
+| `valueMissing` | `boolean` |
 
 ---
 
@@ -209,41 +241,21 @@ a string representation of an object.
 
 ### create
 
-▸ `Static` **create**(): [CNPJ](#)
+▸ `Static` **create**(): [CNPJ](#class-cnpj)
 
 Creates new valid CNPJ instance of random numbers.
 
 #### Returns
 
-[CNPJ](#)
+[CNPJ](#class-cnpj)
 
 a CNPJ instance.
 
 ---
 
-### digit
-
-▸ `Static` `Private` **digit**(`digits`): `number`
-
-Returns the CNPJ check digit from the given digits.
-
-#### Parameters
-
-| Name     | Type       |
-| :------- | :--------- |
-| `digits` | `number`[] |
-
-#### Returns
-
-`number`
-
-the check digit.
-
----
-
 ### from
 
-▸ `Static` **from**(`formatted`): [CNPJ](#)
+▸ `Static` **from**(`formatted`): [CNPJ](#class-cnpj)
 
 Creates a CNPJ instance from an string. The string can be formatted or not.
 If not enough digits are found on the string, an incomplete CNPJ will be
@@ -257,6 +269,28 @@ returned.
 
 #### Returns
 
-[CNPJ](#)
+[CNPJ](#class-cnpj)
 
 a CNPJ instance.
+
+---
+
+### getCheckDigit
+
+▸ `Static` **getCheckDigit**(`digits`, `start?`, `end?`): `number`
+
+Returns the CNPJ check digit from the given digits.
+
+#### Parameters
+
+| Name     | Type                | Default value |
+| :------- | :------------------ | :------------ |
+| `digits` | readonly `number`[] | `undefined`   |
+| `start`  | `number`            | 0             |
+| `end`    | `number`            | `undefined`   |
+
+#### Returns
+
+`number`
+
+the check digit.
