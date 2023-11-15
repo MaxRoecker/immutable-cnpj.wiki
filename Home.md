@@ -1,3 +1,4 @@
+
 # Class: CNPJ
 
 An immutable class to represent CNPJ documents.
@@ -14,18 +15,20 @@ An immutable class to represent CNPJ documents.
 
 ### Properties
 
-- [digits](#digits)
-- [hash](#hash)
+- [#digits](##digits)
+- [#hashCode](##hashcode)
+- [#seed](##seed)
+- [#weights](##weights)
 - [Nil](#nil)
-- [seed](#seed)
 
 ### Accessors
 
+- [length](#length)
 - [size](#size)
 
 ### Methods
 
-- [[Symbol.iterator]](#symboliterator)
+- [[iterator]](#[iterator])
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
@@ -42,45 +45,67 @@ An immutable class to represent CNPJ documents.
 
 ### constructor
 
-• **new CNPJ**(`digits`)
+• **new CNPJ**(`digits?`): [`CNPJ`]()
 
 Creates a new immutable instance of CNPJ.
 
 #### Parameters
 
-| Name     | Type                | Description            |
-| :------- | :------------------ | :--------------------- |
-| `digits` | `Iterable`<number\> | The digits of the CNPJ |
+| Name     | Type                   | Default value | Description            |
+| :------- | :--------------------- | :------------ | :--------------------- |
+| `digits` | `Iterable`\<`number`\> | `[]`          | The digits of the CNPJ |
+
+#### Returns
+
+[`CNPJ`]()
 
 ## Properties
 
-### digits
+### #digits
 
-• `Private` `Readonly` **digits**: `number`[]
+• `Private` **#digits**: `number`[] = `[]`
 
 ---
 
-### hash
+### #hashCode
 
-• `Private` `Readonly` **hash**: `number`
+• `Private` **#hashCode**: `null` \| `number` = `null`
+
+---
+
+### #seed
+
+▪ `Static` `Private` **#seed**: `number`
+
+A seed for the hashing algorithm
+
+---
+
+### #weights
+
+▪ `Static` `Private` **#weights**: `number`[]
 
 ---
 
 ### Nil
 
-▪ `Static` `Readonly` **Nil**: [CNPJ](#class-cnpj)
+▪ `Static` `Readonly` **Nil**: [`CNPJ`]()
 
 An empty instance of CNPJ.
 
----
-
-### seed
-
-▪ `Static` **seed**: `number`
-
-A seed for the hashing algorithm
-
 ## Accessors
+
+### length
+
+• `get` **length**(): `number`
+
+The number of digits in the CPF.
+
+#### Returns
+
+`number`
+
+---
 
 ### size
 
@@ -92,17 +117,21 @@ The number of digits in the CNPJ.
 
 `number`
 
+**`Deprecated`**
+
+Use `length` property instead
+
 ## Methods
 
-### [Symbol.iterator]
+### [iterator]
 
-▸ **[Symbol.iterator]**(): `Generator`<number, void, void\>
+▸ **[iterator]**(): `Generator`\<`number`, `void`, `void`\>
 
 Iterates over the digits of the CNPJ.
 
 #### Returns
 
-`Generator`<number, void, void\>
+`Generator`\<`number`, `void`, `void`\>
 
 ---
 
@@ -111,9 +140,9 @@ Iterates over the digits of the CNPJ.
 ▸ **checkValidity**(): `boolean`
 
 Check if the CNPJ is valid. A CNPJ is valid if they have 11 digits and
-the two last digits satisfies the [validation algorithm][cnpj].
+the two last digits satisfies the [validation algorithm][CNPJ].
 
-[cnpj]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
+[CNPJ]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
 
 #### Returns
 
@@ -241,13 +270,13 @@ a string representation of an object.
 
 ### create
 
-▸ `Static` **create**(): [CNPJ](#class-cnpj)
+▸ **create**(): [`CNPJ`]()
 
 Creates new valid CNPJ instance of random numbers.
 
 #### Returns
 
-[CNPJ](#class-cnpj)
+[`CNPJ`]()
 
 a CNPJ instance.
 
@@ -255,7 +284,7 @@ a CNPJ instance.
 
 ### from
 
-▸ `Static` **from**(`formatted`): [CNPJ](#class-cnpj)
+▸ **from**(`formatted`): [`CNPJ`]()
 
 Creates a CNPJ instance from an string. The string can be formatted or not.
 If not enough digits are found on the string, an incomplete CNPJ will be
@@ -269,7 +298,7 @@ returned.
 
 #### Returns
 
-[CNPJ](#class-cnpj)
+[`CNPJ`]()
 
 a CNPJ instance.
 
@@ -277,17 +306,17 @@ a CNPJ instance.
 
 ### getCheckDigit
 
-▸ `Static` **getCheckDigit**(`digits`, `start?`, `end?`): `number`
+▸ **getCheckDigit**(`digits`, `start?`, `end?`): `number`
 
 Returns the CNPJ check digit from the given digits.
 
 #### Parameters
 
-| Name     | Type                | Default value |
-| :------- | :------------------ | :------------ |
-| `digits` | readonly `number`[] | `undefined`   |
-| `start`  | `number`            | 0             |
-| `end`    | `number`            | `undefined`   |
+| Name     | Type                | Default value   |
+| :------- | :------------------ | :-------------- |
+| `digits` | readonly `number`[] | `undefined`     |
+| `start`  | `number`            | `0`             |
+| `end`    | `number`            | `digits.length` |
 
 #### Returns
 
