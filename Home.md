@@ -1,4 +1,3 @@
-
 # Class: CNPJ
 
 An immutable class to represent CNPJ documents.
@@ -29,6 +28,7 @@ An immutable class to represent CNPJ documents.
 ### Methods
 
 - [[iterator]](#[iterator])
+- [at](#at)
 - [checkValidity](#checkvalidity)
 - [equals](#equals)
 - [format](#format)
@@ -37,6 +37,7 @@ An immutable class to represent CNPJ documents.
 - [toArray](#toarray)
 - [toJSON](#tojson)
 - [toString](#tostring)
+- [with](#with)
 - [create](#create)
 - [from](#from)
 - [getCheckDigit](#getcheckdigit)
@@ -45,15 +46,15 @@ An immutable class to represent CNPJ documents.
 
 ### constructor
 
-• **new CNPJ**(`digits?`): [`CNPJ`]()
+• **new CNPJ**(`numbers?`): [`CNPJ`]()
 
 Creates a new immutable instance of CNPJ.
 
 #### Parameters
 
-| Name     | Type                   | Default value | Description            |
-| :------- | :--------------------- | :------------ | :--------------------- |
-| `digits` | `Iterable`\<`number`\> | `[]`          | The digits of the CNPJ |
+| Name      | Type                   | Default value |
+| :-------- | :--------------------- | :------------ |
+| `numbers` | `Iterable`\<`number`\> | `[]`          |
 
 #### Returns
 
@@ -77,8 +78,6 @@ Creates a new immutable instance of CNPJ.
 
 ▪ `Static` `Private` **#seed**: `number`
 
-A seed for the hashing algorithm
-
 ---
 
 ### #weights
@@ -99,7 +98,7 @@ An empty instance of CNPJ.
 
 • `get` **length**(): `number`
 
-The number of digits in the CPF.
+The number of digits in the CNPJ.
 
 #### Returns
 
@@ -135,11 +134,30 @@ Iterates over the digits of the CNPJ.
 
 ---
 
+### at
+
+▸ **at**(`index`): `undefined` \| `number`
+
+Returns the digit located at the specified index. Negative integers count
+back from the last digit in the current CNPJ.
+
+#### Parameters
+
+| Name    | Type     |
+| :------ | :------- |
+| `index` | `number` |
+
+#### Returns
+
+`undefined` \| `number`
+
+---
+
 ### checkValidity
 
 ▸ **checkValidity**(): `boolean`
 
-Check if the CNPJ is valid. A CNPJ is valid if they have 11 digits and
+Check if the CNPJ is valid. A CNPJ is valid if they have 14 digits and
 the two last digits satisfies the [validation algorithm][CNPJ].
 
 [CNPJ]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
@@ -148,13 +166,14 @@ the two last digits satisfies the [validation algorithm][CNPJ].
 
 `boolean`
 
-`true` if the CNPJ is valid, `false` otherwise.
-
 ---
 
 ### equals
 
 ▸ **equals**(`other`): `boolean`
+
+Returns`true` if the given value is equal to this CNPJ, `false` otherwise.
+Two CNPJs are equal if they have the same sequence of digits.
 
 #### Parameters
 
@@ -182,34 +201,17 @@ Formats the CNPJ in the standard pattern "##.###.###/####-##".
 
 `string`
 
-a formatted string.
-
 ---
 
 ### getValidity
 
-▸ **getValidity**(): `Object`
+▸ **getValidity**(): [`CNPJValidityStateFlags`](#type-cnpjvaliditystateflags)
 
-Returns an object that represents the state of validity of the CPF, with
-the following properties:
-
-- `valueMissing`: true if the count of CPF digits is zero;
-- `tooShort`: true if the count of CPF digits between, inclusively, one
-  and thirteen;
-- `typeMismatch`: true if the number of digits is fourteen but the
-  checkdigit algorithm fails.
+Returns an object that represents the state of validity of the CNPJ.
 
 #### Returns
 
-`Object`
-
-the validity state of the CNPJ.
-
-| Name           | Type      |
-| :------------- | :-------- |
-| `tooShort`     | `boolean` |
-| `typeMismatch` | `boolean` |
-| `valueMissing` | `boolean` |
+[`CNPJValidityStateFlags`](#type-cnpjvaliditystateflags)
 
 ---
 
@@ -237,8 +239,6 @@ Returns the CNPJ digits in an array.
 
 `number`[]
 
-a new array witht the digits.
-
 ---
 
 ### toJSON
@@ -260,11 +260,33 @@ an string with the digits.
 
 ▸ **toString**(): `string`
 
+Returns a string representation of an object.
+
 #### Returns
 
 `string`
 
-a string representation of an object.
+---
+
+### with
+
+▸ **with**(`index`, `digit`): [`CNPJ`]()
+
+Returns a copy of the CNPJ with the digit at the provided index overwritten
+with the given value. If the index is negative, then it replaces from the
+end of the array. If the index after normalization is out of bounds,
+a `RangeError` is thrown.
+
+#### Parameters
+
+| Name    | Type     |
+| :------ | :------- |
+| `index` | `number` |
+| `digit` | `number` |
+
+#### Returns
+
+[`CNPJ`]()
 
 ---
 
@@ -277,8 +299,6 @@ Creates new valid CNPJ instance of random numbers.
 #### Returns
 
 [`CNPJ`]()
-
-a CNPJ instance.
 
 ---
 
@@ -300,8 +320,6 @@ returned.
 
 [`CNPJ`]()
 
-a CNPJ instance.
-
 ---
 
 ### getCheckDigit
@@ -322,4 +340,18 @@ Returns the CNPJ check digit from the given digits.
 
 `number`
 
-the check digit.
+# Type: CNPJValidityStateFlags
+
+Ƭ **CNPJValidityStateFlags**: `Object`
+
+Represents the state of validity of the CNPJ.
+
+#### Type declaration
+
+| Name           | Type      | Description                                                                                      |
+| :------------- | :-------- | :----------------------------------------------------------------------------------------------- |
+| `tooShort`     | `boolean` | Flagged as `true` if the count of CNPJ digits between, inclusively, one and fourteen.            |
+| `typeMismatch` | `boolean` | Flagged as `true` if the number of digits is eleven but the [check digit algorithm][CNPJ] fails. |
+| `valueMissing` | `boolean` | Flagged as `true` if the count of CNPJ digits is zero.                                           |
+
+[CNPJ]: https://pt.wikipedia.org/wiki/Cadastro_Nacional_da_Pessoa_Jur%C3%ADdica#Pseudoc%C3%B3digo
